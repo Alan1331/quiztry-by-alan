@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block content %}
+  <h2>Papan Peringkat</h2>
+  <table class="table">
+    <thead><tr><th>Nickname</th><th>Skor</th></tr></thead>
+    <tbody>
+      {% for u in users %}
+        <tr><td>{{ u.nickname }}</td><td>{{ u.score }}</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endblock %}

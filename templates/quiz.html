@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block content %}
+  <h2>Kuis - Topik: Pengembangan kecerdasan buatan dalam Python</h2>
+  <p>Skor total Anda: <strong>{{ user_score }}</strong></p>
+
+  {% if question %}
+    <form method="post">
+      <input type="hidden" name="question_id" value="{{ question.id }}">
+      <p><strong>{{ question.question }}</strong></p>
+      <div class="form-check">
+        <input class="form-check-input" type="radio" name="choice" id="c1" value="1" required>
+        <label class="form-check-label" for="c1">{{ question.choice1 }}</label>
+      </div>
+      <div class="form-check">
+        <input class="form-check-input" type="radio" name="choice" id="c2" value="2">
+        <label class="form-check-label" for="c2">{{ question.choice2 }}</label>
+      </div>
+      <div class="form-check">
+        <input class="form-check-input" type="radio" name="choice" id="c3" value="3">
+        <label class="form-check-label" for="c3">{{ question.choice3 }}</label>
+      </div>
+      <div class="form-check">
+        <input class="form-check-input" type="radio" name="choice" id="c4" value="4">
+        <label class="form-check-label" for="c4">{{ question.choice4 }}</label>
+      </div>
+      <div class="mt-3">
+        <button class="btn btn-success">Submit</button>
+      </div>
+    </form>
+  {% else %}
+    <p>Tidak ada pertanyaan tersedia.</p>
+  {% endif %}
+{% endblock %}
